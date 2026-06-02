@@ -1,0 +1,17 @@
+# Auto-detect text files and ensure they are normalized to LF in the repository
+* text=auto
+
+# Force shell scripts to always use LF (Linux/Mac) line endings.
+# If a shell script has CRLF, bash will throw "command not found" errors.
+*.sh text eol=lf
+
+# Force batch scripts to always use CRLF (Windows) line endings.
+*.bat text eol=crlf
+
+# Ensure VS Code / Arduino config files are treated as text
+*.json text
+*.md text
+*.py text
+*.ino text
+*.h text
+*.cpp text

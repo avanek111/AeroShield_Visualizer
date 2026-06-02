@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build AeroPlan PyInstaller",
+			"type": "shell",
+			"command": ".\\build_exe.bat",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

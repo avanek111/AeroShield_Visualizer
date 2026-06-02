@@ -1,0 +1,13 @@
+plan_*
+__pycache__/
+venv/
+.venv/
+dist/
+build/
+*.pyc
+
+# Arduino IDE / VSCode Arduino generated
+*.bin
+*.elf
+*.hex
+*.hex.with_bootloader

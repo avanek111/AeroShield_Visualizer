@@ -1,0 +1,67 @@
+{
+    "version": "0.2.0",
+    "inputs": [
+        {
+            "id": "comPort",
+            "type": "promptString",
+            "description": "Enter the COM port (e.g., COM3, COM5, /dev/ttyUSB0)",
+            "default": "COM3"
+        },
+        {
+            "id": "timeoutMs",
+            "type": "promptString",
+            "description": "Enter timeout in milliseconds (e.g., 2500) or leave blank",
+            "default": "5000"
+        },
+        {
+            "id": "sampleRateMs",
+            "type": "promptString",
+            "description": "Enter mock sample rate in milliseconds (e.g., 5 or 4000)",
+            "default": "5"
+        },
+        {
+            "id": "processorsList",
+            "type": "promptString",
+            "description": "Enter processor pipeline config (e.g., pass OR avg:1500,tare,ds:500)",
+            "default": "avg:1500,tare,ds:500"
+        }
+    ],
+    "configurations": [
+        {
+            "name": "1. Run Visualizer (Mock Data)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/desktop_visualizer/main.py",
+            "args": ["--mock", "--debug", "-v", "gui-7seg"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/desktop_visualizer"
+        },
+        {
+            "name": "2. Run Visualizer (Prompt for Port)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/desktop_visualizer/main.py",
+            "args": ["--port", "${input:comPort}", "--debug", "-v", "gui-7seg"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/desktop_visualizer"
+        },
+        {
+            "name": "3. Run Visualizer (Mock with Options)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/desktop_visualizer/main.py",
+            "args": ["--mock", "--timeout-ms", "${input:timeoutMs}", "--sample-rate-ms", "${input:sampleRateMs}", "--debug", "-v", "gui-7seg"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/desktop_visualizer"
+        },
+        {
+            "name": "4. Run Visualizer (Custom Dynamic Pipeline)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/desktop_visualizer/main.py",
+            "args": ["--mock", "--processors", "${input:processorsList}", "--debug", "-v", "gui-7seg"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/desktop_visualizer"
+        }
+    ]
+}

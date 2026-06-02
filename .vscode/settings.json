@@ -1,0 +1,15 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/desktop_visualizer/.venv/Scripts/python.exe",
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": [
+        "desktop_visualizer/tests"
+    ],
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/desktop_visualizer/src"
+    ],
+    "C_Cpp.errorSquiggles": "disabled",
+    "markdownlint.ignore": [
+        "gemini_memory/**/*.md"
+    ]
+}

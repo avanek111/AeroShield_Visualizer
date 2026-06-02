@@ -1,0 +1,4 @@
+dearpygui
+pyserial
+pytest
+pyinstaller
